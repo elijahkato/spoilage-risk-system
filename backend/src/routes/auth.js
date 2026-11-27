@@ -18,7 +18,13 @@ module.exports = function authRoutes({ store, jwtSecret }) {
       const user = await store.createUser({ name: name.trim(), email, passwordHash, organisation });
       res.status(201).json({ token: signToken(user, jwtSecret), user: publicUser(user) });
     } catch (err) {
-      if (err.code === 11000) return res.status(409).json({ error: 'An account with this email already exists' });
+      if (err.code === 11000) {
+        const field = Object.keys(err.keyPattern || err.keyValue || {})[0];
+        if (!field || field === 'email') return res.status(409).json({ error: 'An account with this email already exists' });
+        // A unique index the app does not define (e.g. left over from another project in the same database).
+        console.error(`Register failed: duplicate key on unexpected unique index "${field}":`, err.message);
+        return res.status(500).json({ error: `Could not create account: the database has an unexpected unique index on "${field}".` });
+      }
       next(err);
     }
   });
