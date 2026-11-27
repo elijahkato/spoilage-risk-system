@@ -1,0 +1,220 @@
+{
+ "raw_rows": 10995,
+ "unique_rows": 8115,
+ "class_counts": {
+  "Good": 4569,
+  "Bad": 3546
+ },
+ "experiments": {
+  "A_all_sensors": {
+   "train": 6492,
+   "test": 1623,
+   "results": {
+    "Random Forest": {
+     "best": "{'model__max_depth': None, 'model__min_samples_leaf': 1, 'model__n_estimators': 200}",
+     "cv_f1": 0.9985,
+     "acc": 0.9982,
+     "f1": 0.9982,
+     "prec_bad": 0.9972,
+     "rec_bad": 0.9986,
+     "cm": [
+      [
+       912,
+       2
+      ],
+      [
+       1,
+       708
+      ]
+     ],
+     "importance": {
+      "light": 0.332,
+      "humid": 0.2708,
+      "temp": 0.2035,
+      "co2": 0.1038,
+      "fruit_Orange": 0.0242,
+      "fruit_Pineapple": 0.0228,
+      "fruit_Banana": 0.0221,
+      "fruit_Tomato": 0.0207
+     }
+    },
+    "SVM (RBF)": {
+     "best": "{'model__C': 100, 'model__gamma': 10}",
+     "cv_f1": 0.9943,
+     "acc": 0.9951,
+     "f1": 0.9951,
+     "prec_bad": 0.9916,
+     "rec_bad": 0.9972,
+     "cm": [
+      [
+       908,
+       6
+      ],
+      [
+       2,
+       707
+      ]
+     ]
+    },
+    "KNN": {
+     "best": "{'model__n_neighbors': 3}",
+     "cv_f1": 0.9954,
+     "acc": 0.9988,
+     "f1": 0.9988,
+     "prec_bad": 0.9986,
+     "rec_bad": 0.9986,
+     "cm": [
+      [
+       913,
+       1
+      ],
+      [
+       1,
+       708
+      ]
+     ]
+    },
+    "Decision Tree": {
+     "best": "{'model__max_depth': 15}",
+     "cv_f1": 0.9977,
+     "acc": 0.9963,
+     "f1": 0.9963,
+     "prec_bad": 0.9958,
+     "rec_bad": 0.9958,
+     "cm": [
+      [
+       911,
+       3
+      ],
+      [
+       3,
+       706
+      ]
+     ]
+    },
+    "Logistic Regression": {
+     "best": "{'model__C': 10}",
+     "cv_f1": 0.9042,
+     "acc": 0.9211,
+     "f1": 0.9214,
+     "prec_bad": 0.8787,
+     "rec_bad": 0.9506,
+     "cm": [
+      [
+       821,
+       93
+      ],
+      [
+       35,
+       674
+      ]
+     ]
+    }
+   }
+  },
+  "B_temp_humid_only": {
+   "train": 6492,
+   "test": 1623,
+   "results": {
+    "Random Forest": {
+     "best": "{'model__max_depth': None, 'model__min_samples_leaf': 5, 'model__n_estimators': 100}",
+     "cv_f1": 0.9167,
+     "acc": 0.9224,
+     "f1": 0.9227,
+     "prec_bad": 0.863,
+     "rec_bad": 0.9774,
+     "cm": [
+      [
+       804,
+       110
+      ],
+      [
+       16,
+       693
+      ]
+     ],
+     "importance": {
+      "temp": 0.4801,
+      "humid": 0.4279,
+      "fruit_Orange": 0.0344,
+      "fruit_Tomato": 0.026,
+      "fruit_Pineapple": 0.0161,
+      "fruit_Banana": 0.0155
+     }
+    },
+    "SVM (RBF)": {
+     "best": "{'model__C': 100, 'model__gamma': 10}",
+     "cv_f1": 0.9161,
+     "acc": 0.9224,
+     "f1": 0.9227,
+     "prec_bad": 0.8621,
+     "rec_bad": 0.9788,
+     "cm": [
+      [
+       803,
+       111
+      ],
+      [
+       15,
+       694
+      ]
+     ]
+    },
+    "KNN": {
+     "best": "{'model__n_neighbors': 11}",
+     "cv_f1": 0.9093,
+     "acc": 0.9211,
+     "f1": 0.9214,
+     "prec_bad": 0.86,
+     "rec_bad": 0.9788,
+     "cm": [
+      [
+       801,
+       113
+      ],
+      [
+       15,
+       694
+      ]
+     ]
+    },
+    "Decision Tree": {
+     "best": "{'model__max_depth': 10}",
+     "cv_f1": 0.9162,
+     "acc": 0.9224,
+     "f1": 0.9227,
+     "prec_bad": 0.863,
+     "rec_bad": 0.9774,
+     "cm": [
+      [
+       804,
+       110
+      ],
+      [
+       16,
+       693
+      ]
+     ]
+    },
+    "Logistic Regression": {
+     "best": "{'model__C': 10}",
+     "cv_f1": 0.8663,
+     "acc": 0.8885,
+     "f1": 0.8887,
+     "prec_bad": 0.8,
+     "rec_bad": 0.9929,
+     "cm": [
+      [
+       738,
+       176
+      ],
+      [
+       5,
+       704
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

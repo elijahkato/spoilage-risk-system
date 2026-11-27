@@ -1,0 +1,1 @@
+{"sequential": {"n": 200, "mean": 33.6, "p50": 32.9, "p95": 39.1, "max": 54.2, "under2s": 200}, "concurrent_20": {"n": 200, "mean": 524.5, "p50": 527.3, "p95": 655.9, "max": 845.0, "under2s": 200, "throughput_req_per_s": 37.4}}

@@ -1,0 +1,23 @@
+{
+ "Ambient (29.19 C, ~70% RH)": {
+  "first_medium": 2,
+  "first_high": 4,
+  "day24": "Medium",
+  "pHigh_d12": 0.91,
+  "pHigh_d24": 0.36
+ },
+ "Evaporative cooler (17.24 C, 83.91% RH)": {
+  "first_medium": 7,
+  "first_high": 11,
+  "day24": "High",
+  "pHigh_d12": 0.59,
+  "pHigh_d24": 0.83
+ },
+ "Solar cold room (10.45 C, 86% RH)": {
+  "first_medium": 9,
+  "first_high": 17,
+  "day24": "High",
+  "pHigh_d12": 0.14,
+  "pHigh_d24": 0.88
+ }
+}

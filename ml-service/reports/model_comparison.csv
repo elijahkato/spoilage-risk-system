@@ -1,0 +1,6 @@
+,accuracy,precision_weighted,recall_weighted,f1_weighted,f1_macro
+Random Forest (tuned),0.8186,0.8205,0.8186,0.8194,0.8123
+Logistic Regression,0.6383,0.6255,0.6383,0.6299,0.6191
+Decision Tree,0.7493,0.7513,0.7493,0.7501,0.739
+K-Nearest Neighbours (k=7),0.6888,0.6834,0.6888,0.6829,0.6714
+Random Forest (no HMI / decay features),0.7899,0.7924,0.7899,0.791,0.7838

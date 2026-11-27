@@ -1,0 +1,10 @@
+docs/screenshots
+Spoilage_Risk_Prediction_System.ipynb
+ml-service/data
+ml-service/external_validation
+ml-service/training
+ml-service/tests
+ml-service/reports/figures
+**/node_modules
+**/__pycache__
+.env

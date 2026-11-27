@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install && cd frontend && npm ci",
+  "buildCommand": "cd frontend && npm run build",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/ml.py": {
+      "maxDuration": 60,
+      "memory": 1024,
+      "includeFiles": "ml-service/{app,model,reports}/**",
+      "excludeFiles": "{node_modules,frontend,backend,docs,tools,ml-service/data,ml-service/training,ml-service/tests,ml-service/external_validation,ml-service/reports/figures}/**"
+    },
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "backend/src/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/ml/:path*",
+      "destination": "/api/ml"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

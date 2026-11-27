@@ -1,0 +1,97 @@
+MERN demonstration transcript - real MongoDB 8.3.7, FastAPI ML service, Express gateway
+Recorded 2026-11-24 12:04 UTC in the development environment
+
+[ml-service] Model loaded once from spoilage_rf.joblib in 813.6 ms (trained 2026-11-06 05:47:56); reused for every request
+
+======================================================================
+1. Real MongoDB: create predictions through the full MERN path
+======================================================================
+GET /api/health -> 200 {'status': 'ok', 'database': 'mongodb', 'mlService': 'ok'}
+POST /api/predictions -> 201  id=6b057d111bdf5c572764b889  tomato risk=High   confidence=0.93 alert=Red Alert
+POST /api/predictions -> 201  id=6b057d111bdf5c572764b88a  yam    risk=Low    confidence=0.93 alert=Safe
+POST /api/predictions -> 201  id=6b057d111bdf5c572764b88b  onion  risk=High   confidence=0.61 alert=Red Alert
+MongoDB server version 8.3.7, database 'spoilage_risk'
+Collections: ['predictions', 'users']
+Documents in 'predictions': 3
+Most recent document (as stored by Mongoose):
+{
+  "_id": "6b057d111bdf5c572764b88b",
+  "user": "6b057d111bdf5c572764b888",
+  "batchName": "Demo onions",
+  "location": "Warehouse",
+  "input": {
+    "produceType": "onion",
+    "temperature": 30,
+    "humidity": 85,
+    "storageDays": 20
+  },
+  "result": {
+    "riskLevel": "High",
+    "confidence": 0.6116,
+    "timeRuleApplied": false,
+    "probabilities": {
+      "High": 0.6116,
+      "Low": 0.0252,
+      "Medium": 0.3632
+    },
+    "hmi": 2550,
+    "temporalDecay": 51,
+    "advice": "Spoilage is likely. Sort the batch, remove damaged produce, and sell, process or move it to cooler storage immediately.",
+    "modelVersion": "2026-11-06 05:47:56"
+  },
+  "alert": {
+    "status": "Red Alert",
+    "acknowledged": false
+  },
+  "responseMs": 47.24,
+  "createdAt": "2026-11-24 12:03:29.777000",
+  "updatedAt": "2026-11-24 12:03:29.777000",
+  "__v": 0
+}
+
+======================================================================
+2. After restart: the same predictions are read back from MongoDB
+======================================================================
+GET /api/health -> 200 {'status': 'ok', 'database': 'mongodb', 'mlService': 'ok'}
+GET /api/predictions -> 200  total stored for this user: 3
+  2026-11-24T12:03:29.777Z  id=6b057d111bdf5c572764b88b  onion  risk=High
+  2026-11-24T12:03:29.711Z  id=6b057d111bdf5c572764b88a  yam    risk=Low
+  2026-11-24T12:03:29.669Z  id=6b057d111bdf5c572764b889  tomato risk=High
+MongoDB server version 8.3.7, database 'spoilage_risk'
+Collections: ['predictions', 'users']
+Documents in 'predictions': 3
+Most recent document (as stored by Mongoose):
+{
+
+======================================================================
+3. ML service stopped: how the gateway handles the failure
+======================================================================
+GET /api/health -> 200 {'status': 'ok', 'database': 'mongodb', 'mlService': 'unreachable'}
+POST /api/predictions -> 502  {'error': 'Prediction service is unavailable. Please try again shortly.', 'detail': 'fetch failed'}
+GET /api/predictions -> 200  history still available: 3 records (nothing was lost or half-saved)
+
+======================================================================
+4. ML service restarted: predictions work again without restarting the gateway
+======================================================================
+GET /api/health -> 200 {'status': 'ok', 'database': 'mongodb', 'mlService': 'ok'}
+POST /api/predictions -> 201  risk=High
+
+--- FastAPI access log (calls received from Express) ---
+INFO:     127.0.0.1:44622 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44622 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44622 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60904 - "POST /predict HTTP/1.1" 200 OK
+
+--- Express request log ---
+POST /api/predictions 201 51.619 ms - 693
+GET /api/health 200 49.787 ms - 53
+GET /api/health 200 4.252 ms - 53
+POST /api/auth/login 200 141.756 ms - 311
+GET /api/predictions?limit=10 200 16.330 ms - 2014
+GET /api/health 200 2.584 ms - 62
+POST /api/auth/login 200 121.524 ms - 311
+POST /api/predictions 502 3.881 ms - 96
+GET /api/predictions?limit=3 200 7.673 ms - 2013
+GET /api/health 200 4.538 ms - 53
+POST /api/auth/login 200 98.008 ms - 311
+POST /api/predictions 201 90.804 ms - 639

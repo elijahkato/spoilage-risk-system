@@ -1,0 +1,7 @@
+# Python packages for the Vercel ML function (api/ml.py). Local and Docker
+# runs use ml-service/requirements.txt.
+fastapi>=0.110
+scikit-learn==1.9.1
+pandas>=2.2
+numpy>=1.26
+joblib>=1.4

@@ -1,0 +1,7 @@
+**/node_modules
+frontend/dist
+**/.env
+.git
+docs
+ml-service/data
+**/__pycache__

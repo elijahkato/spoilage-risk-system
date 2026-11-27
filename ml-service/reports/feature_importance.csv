@@ -1,0 +1,11 @@
+,importance
+temporal_decay,0.2388
+storage_days,0.2092
+humidity,0.1578
+temperature,0.1544
+hmi,0.1066
+produce_type_tomato,0.0287
+produce_type_yam,0.028
+produce_type_onion,0.0267
+produce_type_potato,0.0259
+produce_type_pepper,0.0239
