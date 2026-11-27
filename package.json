@@ -4,7 +4,7 @@
   "private": true,
   "description": "Vercel deployment: React (frontend/), Express API (api/index.js), FastAPI ML (api/ml.py)",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
